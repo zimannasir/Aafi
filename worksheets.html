@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Maths Sheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for children: cheerful, clear, nothing fiddly
+   IDEA a squared-paper exercise book with a red margin, one page per child per day
+   PICTURE the worksheet itself: counting pictures, ten-frames, number tracks, a clock face
+   COLOUR sunflower header band, blue for Year 2, tomato for KG 3, ink on squared white
+   TYPE Fredoka display + Nunito text
+   LAYOUT title, date stepper and child tabs in the yellow band; the sheet fills below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff6d6,#14141a);--paper:light-dark(#fff,#1d1d25);--grid:light-dark(#e1eaf7,#272733);--ink:light-dark(#1d1b2e,#f1effa);--soft:light-dark(#5d5a72,#b4b1c6);--sun:#ffd23f;--y2:light-dark(#2563d8,#7fa9ff);--k3:light-dark(#e2412d,#ff8b7c);--ok:light-dark(#138a44,#5fd690);--bad:light-dark(#cf2a2a,#ff7d7d);--mg:light-dark(#f4a7a7,#6b3440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac,var(--y2));outline-offset:2px}
+.top{background:var(--sun);color:#1d1b2e;padding:22px max(5vw,16px) 0}
+.top .in{max-width:1080px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+h1{font:600 clamp(32px,5vw,46px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{margin:6px 0 0;font-size:16px;max-width:52ch}
+.back{display:inline-block;color:#1d1b2e;font-weight:800;font-size:15px;margin:0 0 10px;text-decoration:underline;text-underline-offset:3px}
+.dates{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 2px 0 #1d1b2e22}
+.dates button{min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;font-weight:800;font-size:20px;color:#1d1b2e}
+.dates button:hover{background:#fff1b8}
+.dates #today{font-size:15px;padding:0 14px;background:#1d1b2e;color:#fff}
+#dlabel{font:600 18px Fredoka,sans-serif;padding:0 6px;white-space:nowrap;min-width:9.5em;text-align:center}
+.tabs{display:flex;gap:8px;margin-top:20px}
+.tab{border:0;border-radius:16px 16px 0 0;padding:12px 22px;min-height:52px;background:#ffffff88;color:#1d1b2e;text-align:left;line-height:1.15}
+.tab b{display:block;font:600 21px Fredoka,sans-serif}
+.tab span{font-size:14px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab[data-kid=y2][aria-selected=true] b{color:var(--y2)}
+.tab[data-kid=k3][aria-selected=true] b{color:var(--k3)}
+main{padding:20px max(5vw,16px) 16px}
+.sheet{--ac:var(--y2);max-width:1080px;margin:0 auto;position:relative;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-radius:14px;padding:22px 24px 24px 64px;box-shadow:0 1px 0 #0001,0 10px 30px -18px #0004}
+.sheet[data-kid=k3]{--ac:var(--k3)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:var(--mg)}
+.sh{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--ac);padding-bottom:10px;margin-bottom:16px}
+.sh h2{font:600 30px/1.05 Fredoka,sans-serif;margin:0;color:var(--ac)}
+.sh p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.nb{font-weight:800;font-size:15px;display:flex;gap:16px}
+.nb span{display:inline-block;border-bottom:2px solid var(--soft);min-width:7em}
+.nb .sc span{min-width:2.4em}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px 28px}
+.sec{background:color-mix(in srgb,var(--paper) 82%,transparent);border-radius:10px;padding:2px 4px 8px}
+.sec.full{grid-column:1/-1}
+.sec h3{font:600 20px/1.2 Fredoka,sans-serif;margin:6px 0 2px;color:var(--ac)}
+.hint{margin:0 0 8px;color:var(--soft);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 18px}
+.sec.wide .items{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.it{display:flex;gap:8px;align-items:flex-start}
+.it .n{flex:none;width:1.7em;color:var(--soft);font-weight:800;font-size:14px;padding-top:11px;text-align:right}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
+.q.col{flex-direction:column;align-items:flex-start}
+.wp{margin:0;font-weight:600;font-size:17px;line-height:1.45;flex-basis:100%}
+.ans{width:3.1em;height:44px;font:800 21px Nunito,sans-serif;text-align:center;border:2px solid color-mix(in srgb,var(--ac) 50%,transparent);border-radius:10px;background:var(--paper);color:var(--ink);padding:0}
+.ans.t{width:4.2em}
+.ans::placeholder{color:var(--ac);opacity:.75}
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,var(--paper))!important}
+.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 13%,var(--paper))!important}
+.choice{display:inline-flex;gap:6px}
+.opt{min-width:44px;height:44px;border:2px solid color-mix(in srgb,var(--ac) 40%,transparent);border-radius:10px;background:var(--paper);font-weight:800;font-size:21px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center}
+.opt[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--paper)}
+.choice.reveal .opt[data-hit]{outline:3px dashed var(--ok);outline-offset:2px}
+.pics{display:grid;grid-template-columns:repeat(5,30px);gap:4px}
+.pic{width:30px;height:30px;color:var(--ink)}
+.grp{display:inline-grid;grid-template-columns:repeat(5,18px);gap:3px;padding:6px;border:2px dashed color-mix(in srgb,var(--ac) 45%,transparent);border-radius:10px}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--ac)}
+.grp.b .dot{background:var(--sun);box-shadow:inset 0 0 0 2px #b8860b}
+.track{display:inline-flex}
+.cell{min-width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--ink);margin-left:-2px;background:var(--paper);font-size:22px}
+.cell .ans{border:0;width:46px;height:46px}
+.tf{display:grid;grid-template-columns:repeat(5,28px);gap:0;border:2px solid var(--ink)}
+.tf i{width:28px;height:28px;border:1px solid var(--soft);display:grid;place-items:center}
+.tf i.f::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--ac)}
+.shp{width:30px;height:30px}
+.gap{width:34px;height:34px;border:2px dashed var(--soft);border-radius:8px}
+.clock{width:128px;height:128px;flex:none}
+.clock .face{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.clock line{stroke:var(--ink);stroke-width:1;stroke-linecap:round}
+.clock .hh{stroke-width:4.5}
+.clock .mh{stroke-width:3;stroke:var(--ac)}
+.clock text{font:800 10px Nunito,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.clock .hub{fill:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding-top:14px;border-top:2px dashed color-mix(in srgb,var(--ac) 35%,transparent)}
+.go{min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--ac);color:var(--paper);font:600 20px Fredoka,sans-serif}
+.ghost{min-height:44px;padding:0 16px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:12px;background:var(--paper);font-weight:800;font-size:15px}
+.res{font:600 20px Fredoka,sans-serif;margin-left:auto}
+.stars{color:#e8a400;letter-spacing:2px}
+.note{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--soft);font-size:14px}
+.keyp h2{font:600 26px Fredoka,sans-serif;margin:0 0 10px}
+.kd{break-inside:avoid;margin:0 0 10px;font-size:12.5px;line-height:1.5}
+.kd h4{margin:0;font-size:14px}
+.kd p{margin:0}
+.kd span{white-space:nowrap;margin-right:10px}
+#defs{position:absolute;width:0;height:0}
+@media(max-width:600px){.sheet{padding:16px 12px 18px 34px}.sheet::before{left:22px}.it .n{width:1.3em}.tab{padding:10px 14px}.res{margin-left:0;flex-basis:100%}.items,.sec.wide .items{grid-template-columns:minmax(0,1fr)}}
+@page{size:A4;margin:10mm 11mm}
+@media print{
+:root{color-scheme:light;--paper:#fff;--ink:#1d1b2e;--soft:#555;--grid:#edf2fa;--y2:#2563d8;--k3:#e2412d;--mg:#f4b4b4}
+body{background:#fff;font-size:13px}
+.top,.tools,.note{display:none}
+main{padding:0}
+.sheet{box-shadow:none;border-radius:0;padding:4mm 2mm 0 13mm;break-after:page;max-width:none;min-height:276mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet::before{left:8mm}
+.sh{margin-bottom:8px}
+.sh h2{font-size:24px}
+.secs{grid-template-columns:1fr 1fr;gap:8px 18px}
+.sec h3{font-size:18px;margin-top:2px}
+.hint{font-size:12.5px;margin-bottom:6px}
+.items,.sec.wide .items{grid-template-columns:1fr 1fr;gap:8px 10px}
+.sec.one .items{grid-template-columns:1fr}
+.q{font-size:18px;gap:4px 6px}
+.wp{font-size:15px}
+.it .n{font-size:11px;padding-top:7px}
+.ans{height:33px;width:2.8em;font-size:18px;border:1.5px solid #888;border-radius:6px}
+.ans::placeholder{color:transparent}
+.opt{min-width:36px;height:36px;font-size:18px;border:1.5px solid #888}
+.pic{width:26px;height:26px}.pics{grid-template-columns:repeat(5,26px)}
+.grp{grid-template-columns:repeat(5,13px);padding:4px}.dot{width:13px;height:13px}
+.cell{min-width:38px;height:38px;font-size:16px}.cell .ans{width:34px;height:34px}
+.tf{grid-template-columns:repeat(5,22px)}.tf i{width:22px;height:22px}.tf i.f::after{width:14px;height:14px}
+.clock{width:112px;height:112px}
+.shp{width:26px;height:26px}.gap{width:28px;height:28px}
+.keyp{break-before:page;columns:2;column-gap:10mm}
+.keyp h2{column-span:all}
+}
+</style></head><body>
+<svg id="defs" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 32 32"><polygon points="16,2 19.5,11.1 29.3,11.7 21.7,17.9 24.2,27.3 16,22 7.8,27.3 10.3,17.9 2.7,11.7 12.5,11.1" fill="#ffc820" stroke="#9a6a00" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="apple" viewBox="0 0 32 32"><path d="M16 9c-3-2-11-2-11 8 0 7 5 12 8 12 1.5 0 2-.7 3-.7s1.5.7 3 .7c3 0 8-5 8-12 0-10-8-10-11-8z" fill="#e8402f" stroke="#8a1f14" stroke-width="1.3"/><path d="M16 9c0-3 1-5 2-6" stroke="#5b3a1a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17 6c3-3 7-2 7-2s-1 4-7 2z" fill="#3aa14a"/></symbol>
+<symbol id="ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#2f74e0" stroke="#163f86" stroke-width="1.5"/><path d="M4 13c7 4 17 4 24 0M5 21c7 3 15 3 22 0" stroke="#fff" stroke-width="2.2" fill="none"/></symbol>
+<symbol id="fish" viewBox="0 0 32 32"><path d="M3 16c5-8 15-9 21 0-6 9-16 8-21 0z" fill="#ff8a1e" stroke="#a24d00" stroke-width="1.3"/><path d="M23 16l7-6v12z" fill="#ff8a1e" stroke="#a24d00" stroke-width="1.3" stroke-linejoin="round"/><circle cx="9" cy="14.5" r="1.8" fill="#1d1b2e"/></symbol>
+<symbol id="s-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#e2412d"/></symbol>
+<symbol id="s-tri" viewBox="0 0 32 32"><path d="M16 4l13 24H3z" fill="#2563d8"/></symbol>
+<symbol id="s-sq" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" fill="#f2b705"/></symbol>
+<symbol id="s-heart" viewBox="0 0 32 32"><path d="M16 28S3 20 3 11.5C3 7 6.5 4 10 4c3 0 5 2 6 4 1-2 3-4 6-4 3.5 0 7 3 7 7.5C29 20 16 28 16 28z" fill="#1f9d55"/></symbol>
+</defs></svg>
+<header class="top"><div class="in">
+<a class="back" href="./">← Back to daily practice</a>
+<div class="row"><div><h1>Daily maths</h1><p class="sub">A new sheet for each child every day. The same date always gives the same sheet, so the paper copy and this screen match.</p></div>
+<div class="dates"><button id="prev" aria-label="Previous day">‹</button><span id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-kid="y2" aria-selected="true"><b>Year 2</b><span>age 8 · about 15 min</span></button><button class="tab" role="tab" data-kid="k3" aria-selected="false"><b>KG 3</b><span>age 6 · about 10 min</span></button></div>
+</div></header>
+<main id="app"></main>
+<p class="note" id="note">Type answers in the boxes, then press Check. Answers are kept on this device for each day. To print, press <b>Print this sheet</b> under a sheet, or download the <a href="daily-maths-4-week-pack.pdf">4-week printable pack (PDF)</a>, which includes an answer key.</p>
+<script>
+{
+const KIDS={y2:{name:'Year 2',min:15},k3:{name:'KG 3',min:10}};
+const NAMES=['Ali','Maya','Omar','Zara','Leo','Aisha','Sam','Noor','Yusuf','Hana'];
+const SHAPES={circle:'circle',tri:'triangle',sq:'square',heart:'heart'};
+const PL={star:'stars',apple:'apples',ball:'balls',fish:'fish'};
+function rngFor(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fmtL=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const B=(a,t)=>`<input class="ans${t?' t':''}" data-a="${a}" inputmode="${t?'text':'numeric'}" autocomplete="off" aria-label="Answer">`;
+const C=(a,opts,show)=>`<span class="choice" data-a="${a}">${opts.map(o=>`<button type="button" class="opt" aria-pressed="false" data-v="${o}"${String(o)===String(a)?' data-hit':''}>${show?show(o):o}</button>`).join('')}</span>`;
+const shp=s=>`<svg class="shp" viewBox="0 0 32 32"><use href="#s-${s}"/></svg>`;
+const pics=(n,s,x=0)=>`<span class="pics">${Array.from({length:n},(_,i)=>`<svg class="pic" viewBox="0 0 32 32"><use href="#${s}"/>${i>=n-x?'<path d="M5 27L27 5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>':''}</svg>`).join('')}</span>`;
+const dots=(n,c)=>`<span class="grp ${c}">${'<i class="dot"></i>'.repeat(n)}</span>`;
+function clock(h,m){const ha=(h%12+m/60)*30,ma=m*6;let t='';for(let i=0;i<60;i++)t+=`<line x1="50" y1="5" x2="50" y2="${i%5?7.5:10.5}" transform="rotate(${i*6} 50 50)"/>`;for(let k=1;k<=12;k++){const an=(k*30-90)*Math.PI/180;t+=`<text x="${(50+36*Math.cos(an)).toFixed(1)}" y="${(50+36*Math.sin(an)).toFixed(1)}">${k}</text>`}
+return`<svg class="clock" viewBox="0 0 100 100" role="img" aria-label="Clock face"><circle cx="50" cy="50" r="47" class="face"/>${t}<line class="hh" x1="50" y1="50" x2="50" y2="27" transform="rotate(${ha} 50 50)"/><line class="mh" x1="50" y1="50" x2="50" y2="13" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="3.2" class="hub"/></svg>`}
+
+function year2(r,d){
+const ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pick=a=>a[Math.floor(r()*a.length)];
+const T=[0,2,5,10,3,0,0][d.getDay()],tbl=()=>T||pick([2,5,10,3]);
+const tName=T?`Today: the ${T} times table`:'Today: mixed tables';
+const as=['a21','a22','s21','s22','a22','s22'].map(k=>{let x,y,o,a;
+ if(k==='a21'){x=ri(15,89);y=ri(3,9);o='+';a=x+y}else if(k==='a22'){x=ri(12,68);y=ri(11,99-x);o='+';a=x+y}
+ else if(k==='s21'){x=ri(21,95);y=ri(3,9);o='−';a=x-y}else{x=ri(40,99);y=ri(11,x-10);o='−';a=x-y}
+ return{h:`${x} ${o} ${y} = ${B(a)}`,a:[a]}});
+const tt=Array.from({length:6},(_,i)=>{const t=tbl(),n=ri(1,12);if(i>=4)return{h:`${n*t} ÷ ${t} = ${B(n)}`,a:[n]};return r()<.5?{h:`${n} × ${t} = ${B(n*t)}`,a:[n*t]}:{h:`${t} × ${n} = ${B(n*t)}`,a:[n*t]}});
+const mi=[];{const a=ri(5,40),c=ri(a+10,90);mi.push({h:`${B(a)} + ${c-a} = ${c}`,a:[a]})}
+{const x=ri(40,95),y=ri(10,x-5);mi.push({h:`${x} − ${B(y)} = ${x-y}`,a:[y]})}
+{const t=tbl(),n=ri(2,12);mi.push({h:`${B(n)} × ${t} = ${n*t}`,a:[n]})}
+const pv=[];{const n=ri(21,99),t=Math.floor(n/10),o=n%10;pv.push({h:`${n} = ${B(t)} tens ${B(o)} ones`,a:[t,o]})}
+{const t=ri(1,9),o=ri(0,9);pv.push({h:`${t} tens and ${o} ones = ${B(t*10+o)}`,a:[t*10+o]})}
+{const n=ri(15,85),up=r()<.5;pv.push({h:`10 ${up?'more':'less'} than ${n} is ${B(up?n+10:n-10)}`,a:[up?n+10:n-10]})}
+const sg=(x,y)=>x<y?'<':x>y?'>':'=';
+const cp=[0,1,2].map(k=>{let L,R,lv,rv;
+ if(k===0){lv=ri(10,99);rv=r()<.3?lv+(r()<.5?9:-9):ri(10,99);L=lv;R=rv}
+ else if(k===1){const a=ri(10,50),b=ri(3,30);lv=a+b;rv=r()<.35?lv:lv+pick([-1,1,-10,10]);L=`${a} + ${b}`;R=rv}
+ else{const t=ri(2,9);lv=t*10;rv=lv+pick([-1,1,0,5,-5]);L=`${t} tens`;R=rv}
+ const s=sg(lv,rv);return{h:`${L} ${C(s,['<','=','>'])} ${R}`,a:[s]}});
+const fr=[];{const n=2*ri(3,20);fr.push({h:`½ of ${n} = ${B(n/2)}`,a:[n/2]})}
+{const n=4*ri(2,10);fr.push({h:`¼ of ${n} = ${B(n/4)}`,a:[n/4]})}
+if(r()<.5){const n=3*ri(2,10);fr.push({h:`⅓ of ${n} = ${B(n/3)}`,a:[n/3]})}else{const n=4*ri(2,6);fr.push({h:`¾ of ${n} = ${B(3*n/4)}`,a:[3*n/4]})}
+const h=ri(1,12),m=5*ri(0,11),tm=`${h}:${pad(m)}`;
+const W=[
+ ()=>{const a=ri(15,60),b=ri(8,35),n=pick(NAMES);return[`${n} has ${a} stickers and gets ${b} more. How many stickers does ${n} have now?`,a+b]},
+ ()=>{const a=ri(30,60),b=ri(9,a-10);return[`There are ${a} children on a bus. ${b} get off at the park. How many are still on the bus?`,a-b]},
+ ()=>{const k=pick([2,5,10]),g=ri(3,10),n=pick(NAMES);return[`${n} puts ${k} biscuits on each of ${g} plates. How many biscuits is that?`,k*g]},
+ ()=>{const g=pick([2,5,10]),k=ri(2,10);return[`${g*k} marbles are shared equally between ${g} friends. How many does each friend get?`,k]},
+ ()=>{const a=ri(40,99),b=ri(12,a-8),n=pick(NAMES);return[`A book has ${a} pages. ${n} has read ${b} pages. How many pages are left?`,a-b]},
+ ()=>{const a=ri(12,45),b=ri(12,45),n=pick(NAMES);return[`${n} saves ${a} coins on Monday and ${b} coins on Tuesday. How many coins altogether?`,a+b]},
+ ()=>{const a=ri(25,80),b=ri(5,20);return[`A ribbon is ${a} cm long. ${b} cm is cut off. How long is it now?`,a-b]}];
+const i1=ri(0,W.length-1);let i2=ri(0,W.length-2);if(i2>=i1)i2++;
+const wp=[i1,i2].map(i=>{const[t,a]=W[i]();return{h:`<p class="wp">${t}</p>${B(a)}`,a:[a]}});
+return[{t:'Add and take away',hint:'Work it out in your head or on scrap paper.',items:as},
+{t:'Times tables',hint:tName+'.',items:tt},
+{t:'Missing numbers',hint:'Which number goes in the box?',items:mi,c:'one'},
+{t:'Tens and ones',items:pv,c:'one'},
+{t:'Bigger, smaller or equal?',hint:'Pick <, = or >.',items:cp,c:'wide one'},
+{t:'Fractions',items:fr},
+{t:'What time is it?',hint:'Write it like 3:15.',items:[{h:`${clock(h,m)}${B(tm,1)}`,a:[tm]}],c:'one'},
+{t:'Word problems',items:wp,c:'wide one'}]}
+
+function kg3(r,d){
+const ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pick=a=>a[Math.floor(r()*a.length)];
+const ob=pick(Object.keys(PL));
+const ct=[[4,9],[8,14],[11,20]].map(([a,b])=>{const n=ri(a,b);return{h:`${pics(n,ob)} ${B(n)}`,a:[n],}});
+const ad=[0,1,2].map(()=>{const a=ri(1,6),b=ri(1,10-a);return{h:`<span>${dots(a,'a')} ${dots(b,'b')}</span><span>${a} + ${b} = ${B(a+b)}</span>`,a:[a+b],q:'col'}});
+const tk=[0,1].map(()=>{const a=ri(4,10),b=ri(1,a-1);return{h:`${pics(a,ob,b)}<span>${a} − ${b} = ${B(a-b)}</span>`,a:[a-b],q:'col'}});
+const tr=[0,1,2].map(i=>{const x=ri(1,18);return{h:`<span class="track">${[x,x+1,x+2].map((v,j)=>`<span class="cell">${j===i?B(v):v}</span>`).join('')}</span>`,a:[x+i]}});
+const tf=[0,1].map(()=>{const k=ri(1,9);return{h:`<span class="tf">${Array.from({length:10},(_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</span><span>${k} + ${B(10-k)} = 10</span>`,a:[10-k],q:'col'}});
+const bg=[0,1].map(()=>{const a=ri(1,20);let b=ri(1,19);if(b>=a)b++;const m=Math.max(a,b);return{h:C(m,[a,b]),a:[m]}});
+const ks=Object.keys(SHAPES).sort(()=>r()-.5).slice(0,3),pat=pick([[0,1],[0,0,1],[0,1,2],[0,1,1]]);
+const seq=Array.from({length:8},(_,i)=>ks[pat[i%pat.length]]),ansS=seq[7];
+const opts=[...ks].sort(()=>r()-.5);
+const pt={h:`<span style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${seq.slice(0,7).map(shp).join('')}<span class="gap"></span></span><span>${C(ansS,opts,shp)}</span>`,a:[SHAPES[ansS]],q:'col'};
+return[{t:`Count the ${PL[ob]}`,hint:'Write how many.',items:ct,c:'wide'},
+{t:'Add the dots',hint:'Count both groups together.',items:ad},
+{t:'Take away',hint:'The crossed-out ones have gone. How many are left?',items:tk},
+{t:'Missing numbers',hint:'Which number is missing?',items:tr},
+{t:'Make 10',hint:'How many more to fill the ten-frame?',items:tf},
+{t:'Which is bigger?',hint:'Tap or circle the bigger number.',items:bg},
+{t:'What comes next?',hint:'Tap or circle the shape that goes in the gap.',items:[pt],c:'one'}]}
+
+function build(kid,d){const r=rngFor(kid+key(d)),secs=kid==='y2'?year2(r,d):kg3(r,d);let n=0,tot=0;const ky=[];
+const body=secs.map(s=>`<section class="sec ${s.c||''}"><h3>${s.t}</h3>${s.hint?`<p class="hint">${s.hint}</p>`:''}<div class="items">${s.items.map(it=>{n++;tot+=it.a.length;ky.push([n,it.a]);return`<div class="it"><span class="n">${n}</span><div class="q ${it.q||''}">${it.h}</div></div>`}).join('')}</div></section>`).join('');
+return{key:ky,html:`<article class="sheet" data-kid="${kid}" data-date="${key(d)}"><header class="sh"><div><h2>${KIDS[kid].name} maths</h2><p>${fmtL(d)} · about ${KIDS[kid].min} minutes</p></div><div class="nb"><span>Name: <span></span></span><span class="sc">Score: <span></span> / ${tot}</span></div></header><div class="secs">${body}</div>
+<footer class="tools"><button class="go" data-do="check">Check my answers</button><button class="ghost" data-do="show">Show answers</button><button class="ghost" data-do="clear">Start again</button><button class="ghost" data-do="print">Print this sheet</button><span class="res" aria-live="polite"></span></footer></article>`}}
+
+const qs=new URLSearchParams(location.search);
+if(qs.has('pack')){
+ document.querySelector('.top').remove();document.getElementById('note').remove();
+ const[y,mo,da]=qs.get('pack').split('-').map(Number);const d=new Date(y,mo-1,da),days=[],want=+qs.get('days')||20;
+ while(days.length<want){if(d.getDay()%6)days.push(new Date(d));d.setDate(d.getDate()+1)}
+ let html='',keys='';
+ for(const dd of days){const a=build('y2',dd),b=build('k3',dd);html+=a.html+b.html;
+  const line=k=>k.map(([n,a])=>`<span>${n}) ${a.map(v=>SHAPES[v]||v).join(', ')}</span>`).join(' ');
+  keys+=`<div class="kd"><h4>${fmtL(dd)}</h4><p><b>Year 2:</b> ${line(a.key)}</p><p><b>KG 3:</b> ${line(b.key)}</p></div>`}
+ document.getElementById('app').innerHTML=html+`<section class="keyp"><h2>Answer key</h2>${keys}</section>`;
+}else{
+ const app=document.getElementById('app');let kid='y2',day=new Date();day.setHours(12,0,0,0);
+ try{const s=JSON.parse(localStorage.getItem('dm-ui')||'{}');if(s.kid in KIDS)kid=s.kid}catch(e){}
+ const sk=()=>`dm:${kid}:${key(day)}`;
+ const norm=v=>String(v).trim().toLowerCase().replace(/[.\s]/g,':').replace(/^0(\d)/,'$1');
+ function save(){const sh=app.querySelector('.sheet');const st={i:[...sh.querySelectorAll('.ans')].map(e=>e.value),c:[...sh.querySelectorAll('.choice')].map(c=>c.querySelector('[aria-pressed=true]')?.dataset.v??'')};try{localStorage.setItem(sk(),JSON.stringify(st))}catch(e){}}
+ function draw(){app.innerHTML=build(kid,day).html;document.getElementById('dlabel').textContent=fmt(day);
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.kid===kid));
+  try{localStorage.setItem('dm-ui',JSON.stringify({kid}));const st=JSON.parse(localStorage.getItem(sk())||'null');if(st){const sh=app.querySelector('.sheet');sh.querySelectorAll('.ans').forEach((e,i)=>e.value=st.i[i]||'');sh.querySelectorAll('.choice').forEach((c,i)=>{const b=[...c.children].find(x=>x.dataset.v===st.c[i]);if(b)b.setAttribute('aria-pressed','true')})}}catch(e){}}
+ function check(){const sh=app.querySelector('.sheet');let ok=0,t=0;
+  sh.querySelectorAll('.ans').forEach(e=>{t++;e.classList.remove('ok','bad');if(!e.value.trim()){e.classList.add('bad');return}const g=norm(e.value)===norm(e.dataset.a);e.classList.add(g?'ok':'bad');ok+=g});
+  sh.querySelectorAll('.choice').forEach(c=>{t++;const s=c.querySelector('[aria-pressed=true]');c.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','bad'));if(!s)return;const g=s.dataset.v===c.dataset.a;s.classList.add(g?'ok':'bad');ok+=g});
+  const st=Math.round(ok/t*5);sh.querySelector('.res').innerHTML=`${ok} / ${t} <span class="stars" aria-hidden="true">${'★'.repeat(st)}${'☆'.repeat(5-st)}</span> ${ok===t?'All correct!':ok>=t*.8?'Nearly there!':'Fix the red ones and try again.'}`}
+ app.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){o.parentElement.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===o);x.classList.remove('ok','bad')});save();return}
+  const b=e.target.closest('[data-do]');if(!b)return;const sh=app.querySelector('.sheet');
+  if(b.dataset.do==='check')check();
+  if(b.dataset.do==='print'){try{window.print()}catch(e){}}
+  if(b.dataset.do==='show'){const on=b.textContent==='Show answers';b.textContent=on?'Hide answers':'Show answers';sh.querySelectorAll('.ans').forEach(e=>e.placeholder=on?e.dataset.a:'');sh.querySelectorAll('.choice').forEach(c=>c.classList.toggle('reveal',on))}
+  if(b.dataset.do==='clear'){try{localStorage.removeItem(sk())}catch(e){}draw()}});
+ app.addEventListener('input',e=>{if(e.target.matches('.ans')){e.target.classList.remove('ok','bad');save()}});
+ document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){kid=t.dataset.kid;draw()}});
+ document.getElementById('prev').onclick=()=>{day.setDate(day.getDate()-1);draw()};
+ document.getElementById('next').onclick=()=>{day.setDate(day.getDate()+1);draw()};
+ document.getElementById('today').onclick=()=>{day=new Date();day.setHours(12,0,0,0);draw()};
+ draw();
+}
+}
+</script>
+</body></html>
