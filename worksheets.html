@@ -150,7 +150,7 @@ main{padding:0}
 <div class="tabs" role="tablist"><button class="tab" role="tab" data-kid="y2" aria-selected="true"><b>Aafi</b><span>Year 2 · about 15 min</span></button><button class="tab" role="tab" data-kid="k3" aria-selected="false"><b>Aara</b><span>KG 3 · about 10 min</span></button></div>
 </div></header>
 <main id="app"></main>
-<p class="note" id="note">Type answers in the boxes, then press Check. Answers are kept on this device for each day. To print, press <b>Print this sheet</b> under a sheet, or download the <a href="daily-maths-4-week-pack.pdf">4-week printable pack (PDF)</a>, which includes an answer key.</p>
+<p class="note" id="note">Type answers in the boxes, then press Check. Answers are kept on this device for each day. To print, press <b>Print this sheet</b> under a sheet, or download a 4-week printable pack with answer key: <a href="aafi-maths-4-week-pack.pdf">Aafi (PDF)</a> · <a href="aara-maths-4-week-pack.pdf">Aara (PDF)</a>.</p>
 <script>
 {
 const KIDS={y2:{who:'Aafi',name:'Year 2',min:15},k3:{who:'Aara',name:'KG 3',min:10}};
@@ -246,10 +246,11 @@ if(qs.has('pack')){
  const[y,mo,da]=qs.get('pack').split('-').map(Number);const d=new Date(y,mo-1,da),days=[],want=+qs.get('days')||20;
  while(days.length<want){if(d.getDay()%6)days.push(new Date(d));d.setDate(d.getDate()+1)}
  let html='',keys='';
- for(const dd of days){const a=build('y2',dd),b=build('k3',dd);html+=a.html+b.html;
+ const only=qs.get('kid'),ks=only in KIDS?[only]:['y2','k3'];
+ for(const dd of days){const bs=ks.map(k=>[k,build(k,dd)]);html+=bs.map(x=>x[1].html).join('');
   const line=k=>k.map(([n,a])=>`<span>${n}) ${a.map(v=>SHAPES[v]||v).join(', ')}</span>`).join(' ');
-  keys+=`<div class="kd"><h4>${fmtL(dd)}</h4><p><b>Aafi (Year 2):</b> ${line(a.key)}</p><p><b>Aara (KG 3):</b> ${line(b.key)}</p></div>`}
- document.getElementById('app').innerHTML=html+`<section class="keyp"><h2>Answer key</h2>${keys}</section>`;
+  keys+=`<div class="kd"><h4>${fmtL(dd)}</h4>${bs.map(([k,b])=>`<p>${ks.length>1?`<b>${KIDS[k].who} (${KIDS[k].name}):</b> `:''}${line(b.key)}</p>`).join('')}</div>`}
+ document.getElementById('app').innerHTML=html+`<section class="keyp"><h2>Answer key${ks.length>1?'':` for ${KIDS[ks[0]].who}`}</h2>${keys}</section>`;
 }else{
  const app=document.getElementById('app');let kid='y2',day=new Date();day.setHours(12,0,0,0);
  try{const s=JSON.parse(localStorage.getItem('dm-ui')||'{}');if(s.kid in KIDS)kid=s.kid}catch(e){}
