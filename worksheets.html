@@ -58,6 +58,7 @@ main{padding:20px max(5vw,16px) 16px}
 .it .n{flex:none;width:1.7em;color:var(--soft);font-weight:800;font-size:14px;padding-top:11px;text-align:right}
 .q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
 .q.col{flex-direction:column;align-items:flex-start}
+.q.col>span:last-child{white-space:nowrap}
 .wp{margin:0;font-weight:600;font-size:17px;line-height:1.45;flex-basis:100%}
 .ans{width:3.1em;height:44px;font:800 21px Nunito,sans-serif;text-align:center;border:2px solid color-mix(in srgb,var(--ac) 50%,transparent);border-radius:10px;background:var(--paper);color:var(--ink);padding:0}
 .ans.t{width:4.2em}
@@ -144,15 +145,15 @@ main{padding:0}
 </defs></svg>
 <header class="top"><div class="in">
 <a class="back" href="./">← Back to daily practice</a>
-<div class="row"><div><h1>Daily maths</h1><p class="sub">A new sheet for each child every day. The same date always gives the same sheet, so the paper copy and this screen match.</p></div>
+<div class="row"><div><h1>Daily maths</h1><p class="sub">A new sheet for Aafi and Aara every day. The same date always gives the same sheet, so the paper copy and this screen match.</p></div>
 <div class="dates"><button id="prev" aria-label="Previous day">‹</button><span id="dlabel"></span><button id="next" aria-label="Next day">›</button><button id="today">Today</button></div></div>
-<div class="tabs" role="tablist"><button class="tab" role="tab" data-kid="y2" aria-selected="true"><b>Year 2</b><span>age 8 · about 15 min</span></button><button class="tab" role="tab" data-kid="k3" aria-selected="false"><b>KG 3</b><span>age 6 · about 10 min</span></button></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" data-kid="y2" aria-selected="true"><b>Aafi</b><span>Year 2 · about 15 min</span></button><button class="tab" role="tab" data-kid="k3" aria-selected="false"><b>Aara</b><span>KG 3 · about 10 min</span></button></div>
 </div></header>
 <main id="app"></main>
 <p class="note" id="note">Type answers in the boxes, then press Check. Answers are kept on this device for each day. To print, press <b>Print this sheet</b> under a sheet, or download the <a href="daily-maths-4-week-pack.pdf">4-week printable pack (PDF)</a>, which includes an answer key.</p>
 <script>
 {
-const KIDS={y2:{name:'Year 2',min:15},k3:{name:'KG 3',min:10}};
+const KIDS={y2:{who:'Aafi',name:'Year 2',min:15},k3:{who:'Aara',name:'KG 3',min:10}};
 const NAMES=['Ali','Maya','Omar','Zara','Leo','Aisha','Sam','Noor','Yusuf','Hana'];
 const SHAPES={circle:'circle',tri:'triangle',sq:'square',heart:'heart'};
 const PL={star:'stars',apple:'apples',ball:'balls',fish:'fish'};
@@ -226,7 +227,7 @@ const ks=Object.keys(SHAPES).sort(()=>r()-.5).slice(0,3),pat=pick([[0,1],[0,0,1]
 const seq=Array.from({length:8},(_,i)=>ks[pat[i%pat.length]]),ansS=seq[7];
 const opts=[...ks].sort(()=>r()-.5);
 const pt={h:`<span style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${seq.slice(0,7).map(shp).join('')}<span class="gap"></span></span><span>${C(ansS,opts,shp)}</span>`,a:[SHAPES[ansS]],q:'col'};
-return[{t:`Count the ${PL[ob]}`,hint:'Write how many.',items:ct,c:'wide'},
+return[{t:`Count the ${PL[ob]}`,hint:'Write how many.',items:ct,c:'wide one'},
 {t:'Add the dots',hint:'Count both groups together.',items:ad},
 {t:'Take away',hint:'The crossed-out ones have gone. How many are left?',items:tk},
 {t:'Missing numbers',hint:'Which number is missing?',items:tr},
@@ -236,7 +237,7 @@ return[{t:`Count the ${PL[ob]}`,hint:'Write how many.',items:ct,c:'wide'},
 
 function build(kid,d){const r=rngFor(kid+key(d)),secs=kid==='y2'?year2(r,d):kg3(r,d);let n=0,tot=0;const ky=[];
 const body=secs.map(s=>`<section class="sec ${s.c||''}"><h3>${s.t}</h3>${s.hint?`<p class="hint">${s.hint}</p>`:''}<div class="items">${s.items.map(it=>{n++;tot+=it.a.length;ky.push([n,it.a]);return`<div class="it"><span class="n">${n}</span><div class="q ${it.q||''}">${it.h}</div></div>`}).join('')}</div></section>`).join('');
-return{key:ky,html:`<article class="sheet" data-kid="${kid}" data-date="${key(d)}"><header class="sh"><div><h2>${KIDS[kid].name} maths</h2><p>${fmtL(d)} · about ${KIDS[kid].min} minutes</p></div><div class="nb"><span>Name: <span></span></span><span class="sc">Score: <span></span> / ${tot}</span></div></header><div class="secs">${body}</div>
+return{key:ky,html:`<article class="sheet" data-kid="${kid}" data-date="${key(d)}"><header class="sh"><div><h2>${KIDS[kid].who}’s maths</h2><p>${KIDS[kid].name} · ${fmtL(d)} · about ${KIDS[kid].min} minutes</p></div><div class="nb"><span class="sc">Score: <span></span> / ${tot}</span></div></header><div class="secs">${body}</div>
 <footer class="tools"><button class="go" data-do="check">Check my answers</button><button class="ghost" data-do="show">Show answers</button><button class="ghost" data-do="clear">Start again</button><button class="ghost" data-do="print">Print this sheet</button><span class="res" aria-live="polite"></span></footer></article>`}}
 
 const qs=new URLSearchParams(location.search);
@@ -247,7 +248,7 @@ if(qs.has('pack')){
  let html='',keys='';
  for(const dd of days){const a=build('y2',dd),b=build('k3',dd);html+=a.html+b.html;
   const line=k=>k.map(([n,a])=>`<span>${n}) ${a.map(v=>SHAPES[v]||v).join(', ')}</span>`).join(' ');
-  keys+=`<div class="kd"><h4>${fmtL(dd)}</h4><p><b>Year 2:</b> ${line(a.key)}</p><p><b>KG 3:</b> ${line(b.key)}</p></div>`}
+  keys+=`<div class="kd"><h4>${fmtL(dd)}</h4><p><b>Aafi (Year 2):</b> ${line(a.key)}</p><p><b>Aara (KG 3):</b> ${line(b.key)}</p></div>`}
  document.getElementById('app').innerHTML=html+`<section class="keyp"><h2>Answer key</h2>${keys}</section>`;
 }else{
  const app=document.getElementById('app');let kid='y2',day=new Date();day.setHours(12,0,0,0);
